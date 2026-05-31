@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>آکادمی نوین | محصولات آموزشی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#080c14;--surface:#0e1520;--card:#121b2e;--border:#1e2d47;
+      --accent:#00e5ff;--accent2:#ff6b35;--accent3:#a855f7;
+      --text:#e2eaf7;--muted:#6b7fa3;--gold:#f5c518;--success:#22c55e;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none}
+
+    /* CURSOR */
+    .cursor{width:12px;height:12px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+    .cursor-ring{width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;opacity:.5}
+
+    /* BG */
+    .grid-bg{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,229,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+    .blob{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0;opacity:.15}
+    .blob-1{width:600px;height:600px;background:var(--accent);top:-150px;right:-150px;animation:blobFloat 12s ease-in-out infinite}
+    .blob-2{width:500px;height:500px;background:var(--accent3);bottom:-100px;left:-100px;animation:blobFloat 15s ease-in-out infinite reverse}
+    .blob-3{width:350px;height:350px;background:var(--accent2);top:50%;left:40%;animation:blobFloat 10s ease-in-out infinite 3s}
+    @keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-40px) scale(1.05)}66%{transform:translate(-20px,20px) scale(.97)}}
+
+    /* NAV */
+    nav{position:fixed;top:0;width:100%;z-index:200;padding:1.2rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(8,12,20,.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+    .logo{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;cursor:pointer}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-right{display:flex;align-items:center;gap:1rem}
+    .nav-cart{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--accent);padding:.5rem 1rem;border-radius:8px;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;position:relative}
+    .nav-cart:hover{background:var(--accent);color:var(--bg)}
+    .cart-count{position:absolute;top:-6px;right:-6px;background:var(--accent2);color:#fff;width:18px;height:18px;border-radius:50%;font-size:.65rem;display:flex;align-items:center;justify-content:center;font-weight:900}
+    .nav-cta{background:var(--accent);color:var(--bg);padding:.55rem 1.4rem;border-radius:6px;font-size:.85rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;font-family:inherit}
+    .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,229,255,.35)}
+
+    /* PAGES */
+    .page{display:none;position:relative;z-index:1}
+    .page.active{display:block}
+
+    /* ====== HOME PAGE ====== */
+    .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 2rem 4rem}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.25);border-radius:100px;padding:.4rem 1.2rem;font-size:.8rem;font-weight:600;color:var(--accent);margin-bottom:2rem;animation:fadeDown .8s ease both}
+    .hero-badge span{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+    .hero h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;line-height:1.1;letter-spacing:-2px;margin-bottom:1.5rem;animation:fadeUp .9s ease .15s both}
+    .hero h1 em{font-style:normal;color:var(--accent)}
+    .hero h1 .line2{color:var(--accent3)}
+    .hero p{font-size:1.15rem;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:3rem;animation:fadeUp .9s ease .3s both}
+    .hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s ease .45s both}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),#00b4cc);color:var(--bg);border:none;cursor:pointer;padding:.9rem 2.4rem;border-radius:8px;font-size:1rem;font-weight:700;font-family:inherit;transition:all .25s}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,229,255,.4)}
+    .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text);cursor:pointer;padding:.9rem 2.4rem;border-radius:8px;font-size:1rem;font-weight:600;font-family:inherit;transition:all .25s}
+    .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+    .hero-stats{display:flex;gap:3rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .9s ease .6s both}
+    .stat{text-align:center}
+    .stat-num{font-size:2rem;font-weight:900;color:var(--accent)}
+    .stat-label{font-size:.82rem;color:var(--muted);margin-top:.2rem}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+    /* MARQUEE */
+    .marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;background:var(--surface)}
+    .marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:marquee 25s linear infinite}
+    .marquee-item{font-size:.85rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:1.5rem}
+    .marquee-item::after{content:"✦";color:var(--accent)}
+    @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+    /* SECTION COMMON */
+    .section-header{text-align:center;margin-bottom:4rem}
+    .section-tag{font-size:.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+    .section-title{font-size:clamp(2rem,4vw,3rem);font-weight:900;letter-spacing:-1px}
+    .section-title span{color:var(--accent3)}
+    .section-desc{color:var(--muted);margin-top:1rem;font-size:1rem;line-height:1.8;max-width:500px;margin-inline:auto}
+
+    /* CATEGORIES */
+    .categories{padding:6rem 3rem}
+    .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.2rem;max-width:1200px;margin:0 auto}
+    .cat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem 1.5rem;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden}
+    .cat-card::before{content:'';position:absolute;inset:0;background:var(--cat-color,var(--accent));opacity:0;transition:opacity .3s}
+    .cat-card:hover{transform:translateY(-6px);border-color:var(--cat-color,var(--accent))}
+    .cat-card:hover::before{opacity:.06}
+    .cat-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+    .cat-name{font-size:.95rem;font-weight:700}
+    .cat-count{font-size:.78rem;color:var(--muted);margin-top:.3rem}
+
+    /* PRODUCTS */
+    .products{padding:6rem 3rem;background:var(--surface)}
+    .filters{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-bottom:3rem}
+    .filter-btn{padding:.5rem 1.4rem;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s}
+    .filter-btn.active,.filter-btn:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+    .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.8rem;max-width:1200px;margin:0 auto}
+    .product-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:all .35s;cursor:pointer}
+    .product-card:hover{transform:translateY(-8px);border-color:rgba(0,229,255,.3);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+    .product-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+    .product-thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--card))}
+    .product-badge{position:absolute;top:1rem;right:1rem;background:var(--accent2);color:#fff;font-size:.72rem;font-weight:700;padding:.3rem .8rem;border-radius:100px;z-index:2}
+    .product-badge.new{background:var(--accent);color:var(--bg)}
+    .product-badge.sale{background:#ef4444}
+    .product-info{padding:1.5rem}
+    .product-level{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);margin-bottom:.5rem}
+    .product-name{font-size:1.1rem;font-weight:800;line-height:1.4;margin-bottom:.8rem}
+    .product-meta{display:flex;align-items:center;gap:1rem;font-size:.82rem;color:var(--muted);margin-bottom:1.2rem}
+    .product-rating{color:var(--gold)}
+    .product-footer{display:flex;align-items:center;justify-content:space-between}
+    .product-price{font-size:1.1rem;font-weight:900}
+    .product-price .old{font-size:.82rem;color:var(--muted);text-decoration:line-through;font-weight:400;display:block}
+    .add-btn{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--accent);border-radius:8px;padding:.5rem 1rem;font-size:.82rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
+    .add-btn:hover{background:var(--accent);color:var(--bg)}
+
+    /* FEATURED */
+    .featured{padding:6rem 3rem}
+    .featured-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .featured-visual{background:linear-gradient(135deg,#0a1628,#1a0a2e);border:1px solid var(--border);border-radius:24px;padding:3rem;text-align:center;font-size:6rem;position:relative;overflow:hidden}
+    .featured-visual::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:var(--accent3);opacity:.15;filter:blur(60px);top:-50px;right:-50px}
+    .featured-tag{color:var(--accent2);font-size:.8rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem}
+    .featured-title{font-size:2.2rem;font-weight:900;line-height:1.2;letter-spacing:-1px;margin-bottom:1rem}
+    .featured-desc{color:var(--muted);line-height:1.8;margin-bottom:2rem}
+    .featured-includes{display:flex;flex-direction:column;gap:.7rem;margin-bottom:2.5rem}
+    .fi-item{display:flex;align-items:center;gap:.8rem;font-size:.9rem}
+    .fi-item::before{content:'✓';color:var(--accent);font-weight:900;flex-shrink:0}
+    .featured-price-wrap{display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+    .featured-price{font-size:2rem;font-weight:900}
+    .featured-price .old{font-size:1.1rem;color:var(--muted);text-decoration:line-through;font-weight:400}
+
+    /* TESTIMONIALS */
+    .testimonials{padding:6rem 3rem;background:var(--surface)}
+    .testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;max-width:1200px;margin:0 auto}
+    .testi-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;transition:border-color .3s}
+    .testi-card:hover{border-color:rgba(0,229,255,.2)}
+    .testi-stars{color:var(--gold);font-size:.9rem;margin-bottom:1rem}
+    .testi-text{font-size:.95rem;line-height:1.8;color:var(--muted);margin-bottom:1.5rem}
+    .testi-author{display:flex;align-items:center;gap:1rem}
+    .testi-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+    .testi-name{font-weight:700;font-size:.9rem}
+    .testi-role{font-size:.78rem;color:var(--muted)}
+
+    /* CTA */
+    .cta-section{padding:8rem 3rem;text-align:center;position:relative;overflow:hidden}
+    .cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(0,229,255,.08) 0%,transparent 70%)}
+    .cta-section h2{font-size:clamp(2.5rem,5vw,4rem);font-weight:900;letter-spacing:-2px;margin-bottom:1.5rem}
+    .cta-section p{color:var(--muted);font-size:1.1rem;max-width:500px;margin:0 auto 2.5rem;line-height:1.8}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--border);background:var(--surface);padding:3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+    .footer-logo{font-size:1.2rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .footer-links{display:flex;gap:2rem;flex-wrap:wrap}
+    .footer-links a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .2s;cursor:pointer}
+    .footer-links a:hover{color:var(--accent)}
+    .footer-copy{color:var(--muted);font-size:.8rem}
+
+    /* SCROLL BAR */
+    .scroll-bar{position:fixed;top:0;right:0;width:3px;height:0%;background:var(--accent);z-index:999;transition:height .1s}
+
+    /* CART NOTIF */
+    .cart-notif{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);background:var(--success);color:#fff;padding:.8rem 2rem;border-radius:100px;font-weight:700;font-size:.9rem;z-index:1000;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+    .cart-notif.show{transform:translateX(-50%) translateY(0)}
+
+    /* ====== PRODUCT PAGE ====== */
+    .product-page{padding:7rem 3rem 5rem;max-width:1200px;margin:0 auto}
+    .back-btn{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.9rem;font-weight:600;cursor:pointer;border:none;background:none;font-family:inherit;margin-bottom:2rem;transition:color .2s;padding:0}
+    .back-btn:hover{color:var(--accent)}
+    .product-detail{display:grid;grid-template-columns:1fr 380px;gap:3rem;align-items:start}
+    .pd-main{}
+    .pd-visual{background:linear-gradient(135deg,#0a1628,#1a0a2e);border:1px solid var(--border);border-radius:20px;height:320px;display:flex;align-items:center;justify-content:center;font-size:8rem;margin-bottom:2rem;position:relative;overflow:hidden}
+    .pd-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(168,85,247,.2),transparent 60%)}
+    .pd-level{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent3);margin-bottom:.8rem}
+    .pd-title{font-size:2rem;font-weight:900;line-height:1.2;letter-spacing:-1px;margin-bottom:1rem}
+    .pd-meta{display:flex;align-items:center;gap:1.5rem;font-size:.88rem;color:var(--muted);margin-bottom:2rem;flex-wrap:wrap}
+    .pd-meta .rating{color:var(--gold);font-weight:700}
+    .pd-tabs{display:flex;gap:0;margin-bottom:2rem;border-bottom:1px solid var(--border)}
+    .pd-tab{padding:.8rem 1.5rem;font-size:.9rem;font-weight:600;color:var(--muted);cursor:pointer;border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s}
+    .pd-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .pd-tab-content{display:none}
+    .pd-tab-content.active{display:block}
+    .pd-desc{color:var(--muted);line-height:1.9;font-size:.95rem}
+    .pd-curriculum{display:flex;flex-direction:column;gap:.8rem}
+    .curriculum-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between}
+    .ci-title{font-size:.9rem;font-weight:600;display:flex;align-items:center;gap:.7rem}
+    .ci-title::before{content:'▶';font-size:.6rem;color:var(--accent)}
+    .ci-dur{font-size:.8rem;color:var(--muted)}
+    .pd-instructor{display:flex;align-items:center;gap:1.5rem}
+    .inst-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),var(--accent));display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0}
+    .inst-name{font-size:1.1rem;font-weight:800;margin-bottom:.3rem}
+    .inst-title{font-size:.85rem;color:var(--muted);margin-bottom:.5rem}
+    .inst-stats{display:flex;gap:1.2rem;font-size:.82rem;color:var(--muted)}
+
+    /* STICKY PURCHASE BOX */
+    .purchase-box{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:2rem;position:sticky;top:5.5rem}
+    .pb-price{font-size:2rem;font-weight:900;margin-bottom:.3rem}
+    .pb-old{font-size:1rem;color:var(--muted);text-decoration:line-through;margin-bottom:1rem}
+    .pb-discount{display:inline-block;background:rgba(239,68,68,.15);color:#ef4444;font-size:.8rem;font-weight:700;padding:.2rem .7rem;border-radius:6px;margin-bottom:1.5rem}
+    .pb-cta{width:100%;padding:1rem;border-radius:10px;font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;margin-bottom:.8rem;transition:all .25s}
+    .pb-buy{background:linear-gradient(135deg,var(--accent),#00b4cc);color:var(--bg);border:none}
+    .pb-buy:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,229,255,.4)}
+    .pb-cart{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);color:var(--accent)}
+    .pb-cart:hover{background:rgba(0,229,255,.15)}
+    .pb-includes{margin-top:1.5rem;display:flex;flex-direction:column;gap:.6rem}
+    .pb-inc-item{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted)}
+    .pb-inc-item::before{content:'✓';color:var(--success);font-weight:900;flex-shrink:0}
+    .pb-guarantee{margin-top:1.5rem;text-align:center;font-size:.8rem;color:var(--muted);padding-top:1.2rem;border-top:1px solid var(--border)}
+
+    /* ====== CHECKOUT / PAYMENT ====== */
+    .checkout-page{padding:7rem 3rem 5rem;max-width:900px;margin:0 auto}
+    .checkout-grid{display:grid;grid-template-columns:1fr 340px;gap:2.5rem;align-items:start}
+    .checkout-title{font-size:1.8rem;font-weight:900;margin-bottom:2rem;letter-spacing:-1px}
+    .checkout-steps{display:flex;gap:0;margin-bottom:2.5rem}
+    .cs-step{flex:1;text-align:center;padding:.7rem;font-size:.82rem;font-weight:600;color:var(--muted);border-bottom:2px solid var(--border);position:relative}
+    .cs-step.active{color:var(--accent);border-bottom-color:var(--accent)}
+    .cs-step.done{color:var(--success);border-bottom-color:var(--success)}
+    .form-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem}
+    .form-section-title{font-size:1rem;font-weight:700;margin-bottom:1.5rem;display:flex;align-items:center;gap:.6rem}
+    .form-section-title span{width:24px;height:24px;background:rgba(0,229,255,.15);color:var(--accent);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:900}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+    .form-row.full{grid-template-columns:1fr}
+    .form-group{display:flex;flex-direction:column;gap:.4rem}
+    .form-label{font-size:.82rem;font-weight:600;color:var(--muted)}
+    .form-input{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;color:var(--text);font-family:inherit;font-size:.9rem;transition:border-color .2s;outline:none}
+    .form-input:focus{border-color:var(--accent)}
+    .form-input::placeholder{color:var(--muted)}
+    .payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
+    .pm-option{background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:1rem;text-align:center;cursor:pointer;transition:all .2s}
+    .pm-option.selected{border-color:var(--accent);background:rgba(0,229,255,.06)}
+    .pm-icon{font-size:1.8rem;margin-bottom:.3rem}
+    .pm-name{font-size:.78rem;font-weight:700}
+    .card-fields{display:none}
+    .card-fields.show{display:block}
+    .card-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:1rem;margin-top:1rem}
+
+    /* ORDER SUMMARY */
+    .order-summary{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.5rem;position:sticky;top:5.5rem}
+    .os-title{font-size:1rem;font-weight:700;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+    .os-item{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;font-size:.88rem}
+    .os-item-name{color:var(--muted);flex:1;padding-left:1rem;line-height:1.4}
+    .os-item-price{font-weight:700;white-space:nowrap}
+    .os-divider{border:none;border-top:1px solid var(--border);margin:1rem 0}
+    .os-total{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:900;margin-top:1rem}
+    .os-total-price{color:var(--accent)}
+    .os-discount{display:flex;justify-content:space-between;font-size:.85rem;color:var(--success);margin-bottom:.5rem}
+    .coupon-row{display:flex;gap:.5rem;margin-top:1.2rem}
+    .coupon-input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:.6rem .9rem;color:var(--text);font-family:inherit;font-size:.85rem;outline:none}
+    .coupon-input:focus{border-color:var(--accent)}
+    .coupon-btn{background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:var(--accent);border-radius:8px;padding:.6rem 1rem;font-size:.82rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;white-space:nowrap}
+    .coupon-btn:hover{background:var(--accent);color:var(--bg)}
+    .pay-btn{width:100%;margin-top:1.5rem;padding:1rem;background:linear-gradient(135deg,var(--accent),#00b4cc);color:var(--bg);border:none;border-radius:10px;font-size:1rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .25s}
+    .pay-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,229,255,.4)}
+    .secure-badge{text-align:center;margin-top:1rem;font-size:.78rem;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:.4rem}
+
+    /* SUCCESS PAGE */
+    .success-page{padding:8rem 3rem;text-align:center;max-width:600px;margin:0 auto}
+    .success-icon{font-size:5rem;margin-bottom:1.5rem;animation:bounceIn .6s ease}
+    @keyframes bounceIn{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+    .success-title{font-size:2.2rem;font-weight:900;margin-bottom:1rem;letter-spacing:-1px}
+    .success-desc{color:var(--muted);line-height:1.8;margin-bottom:2rem}
+    .success-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:2rem;text-align:right}
+    .sc-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.9rem}
+    .sc-row:last-child{border-bottom:none}
+    .sc-label{color:var(--muted)}
+    .sc-val{font-weight:700}
+
+    /* ====== DASHBOARD ====== */
+    .dashboard-page{padding:7rem 3rem 5rem;max-width:1200px;margin:0 auto}
+    .dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+    .dash-welcome{font-size:1.6rem;font-weight:900}
+    .dash-welcome span{color:var(--accent)}
+    .dash-grid{display:grid;grid-template-columns:280px 1fr;gap:2rem;align-items:start}
+    .dash-sidebar{}
+    .dash-profile{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;text-align:center;margin-bottom:1rem}
+    .profile-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--accent3),var(--accent));display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 1rem}
+    .profile-name{font-size:1rem;font-weight:800;margin-bottom:.2rem}
+    .profile-email{font-size:.8rem;color:var(--muted);margin-bottom:1rem}
+    .profile-badge{display:inline-block;background:rgba(168,85,247,.15);color:var(--accent3);font-size:.75rem;font-weight:700;padding:.2rem .8rem;border-radius:100px}
+    .dash-menu{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+    .dash-menu-item{display:flex;align-items:center;gap:.8rem;padding:1rem 1.4rem;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s;border-bottom:1px solid var(--border);color:var(--muted)}
+    .dash-menu-item:last-child{border-bottom:none}
+    .dash-menu-item:hover,.dash-menu-item.active{background:rgba(0,229,255,.06);color:var(--accent)}
+    .dash-menu-item .mi-icon{font-size:1.1rem;width:20px;text-align:center}
+    .dash-content{}
+    .dash-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem}
+    .ds-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center}
+    .ds-num{font-size:1.8rem;font-weight:900;color:var(--accent)}
+    .ds-label{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+    .dash-section-title{font-size:1.1rem;font-weight:800;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between}
+    .see-all{font-size:.8rem;color:var(--accent);cursor:pointer;font-weight:600}
+    .enrolled-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-bottom:2rem}
+    .enrolled-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s}
+    .enrolled-card:hover{border-color:rgba(0,229,255,.3)}
+    .ec-thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+    .ec-info{padding:1rem}
+    .ec-name{font-size:.9rem;font-weight:700;margin-bottom:.7rem;line-height:1.3}
+    .progress-bar{background:var(--surface);border-radius:100px;height:6px;margin-bottom:.4rem;overflow:hidden}
+    .progress-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--accent),var(--accent3))}
+    .progress-text{font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between}
+    .continue-btn{width:100%;margin-top:.8rem;padding:.6rem;background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:var(--accent);border-radius:8px;font-size:.82rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
+    .continue-btn:hover{background:var(--accent);color:var(--bg)}
+    .activity-list{display:flex;flex-direction:column;gap:.8rem}
+    .activity-item{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1rem;font-size:.88rem}
+    .ai-icon{font-size:1.2rem;width:36px;height:36px;background:var(--surface);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .ai-text{flex:1;color:var(--muted)}
+    .ai-text strong{color:var(--text)}
+    .ai-time{font-size:.75rem;color:var(--muted)}
+    .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+    .cert-card{background:linear-gradient(135deg,#0a1628,#1a0a2e);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center;transition:border-color .2s}
+    .cert-card:hover{border-color:var(--gold)}
+    .cert-icon{font-size:2.5rem;margin-bottom:.8rem}
+    .cert-name{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+    .cert-date{font-size:.78rem;color:var(--muted);margin-bottom:1rem}
+    .cert-dl{background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);color:var(--gold);border-radius:8px;padding:.5rem 1rem;font-size:.8rem;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
+    .cert-dl:hover{background:var(--gold);color:var(--bg)}
+    .settings-form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem}
+    .settings-title{font-size:1rem;font-weight:700;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+    .notif-row{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;border-bottom:1px solid var(--border);font-size:.9rem}
+    .notif-row:last-child{border-bottom:none}
+    .toggle{width:44px;height:24px;background:var(--border);border-radius:100px;cursor:pointer;position:relative;transition:background .2s}
+    .toggle.on{background:var(--accent)}
+    .toggle::after{content:'';width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;right:3px;transition:transform .2s}
+    .toggle.on::after{transform:translateX(-20px)}
+
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}
+      .nav-links{display:none}
+      .featured-inner,.product-detail,.checkout-grid,.dash-grid{grid-template-columns:1fr}
+      .dash-stats{grid-template-columns:repeat(2,1fr)}
+      .hero h1{font-size:2.5rem;letter-spacing:-1px}
+      .categories,.products,.featured,.testimonials,.cta-section{padding:4rem 1.5rem}
+      .product-page,.checkout-page,.dashboard-page{padding:7rem 1.5rem 3rem}
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-bar" id="scrollBar"></div>
+<div class="grid-bg"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+<div class="cart-notif" id="cartNotif">✓ دوره به سبد خرید اضافه شد</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="goTo('home')">آکادمی نوین</div>
+  <ul class="nav-links">
+    <li><a onclick="goTo('home')">خانه</a></li>
+    <li><a onclick="goTo('home')">دوره‌ها</a></li>
+    <li><a onclick="goTo('dashboard')">پنل کاربری</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart" onclick="goTo('checkout')">
+      🛒 سبد خرید
+      <span class="cart-count" id="cartCount">2</span>
+    </button>
+    <button class="nav-cta" onclick="goTo('dashboard')">حساب کاربری</button>
+  </div>
+</nav>
+
+<!-- =================== HOME PAGE =================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-badge"><span></span> بیش از ۵۰,۰۰۰ دانشجو فعال</div>
+    <h1>مهارت‌های <em>آینده</em> را<br><span class="line2">همین امروز بساز</span></h1>
+    <p>دوره‌های تخصصی با معلمان برتر. یاد بگیر، تمرین کن، و در دنیای دیجیتال برجسته شو.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="goTo('home')">مشاهده دوره‌ها</button>
+      <button class="btn-ghost">▶ دمو رایگان</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">+۲۰۰</div><div class="stat-label">دوره تخصصی</div></div>
+      <div class="stat"><div class="stat-num">+۵۰K</div><div class="stat-label">دانشجوی فعال</div></div>
+      <div class="stat"><div class="stat-num">۴.۹ ★</div><div class="stat-label">میانگین رضایت</div></div>
+      <div class="stat"><div class="stat-num">۹۸%</div><div class="stat-label">نرخ تکمیل</div></div>
+    </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">برنامه‌نویسی</div><div class="marquee-item">هوش مصنوعی</div><div class="marquee-item">دیجیتال مارکتینگ</div><div class="marquee-item">طراحی UI/UX</div><div class="marquee-item">داده‌کاوی</div><div class="marquee-item">امنیت سایبری</div><div class="marquee-item">فریلنسینگ</div><div class="marquee-item">بلاکچین</div>
+      <div class="marquee-item">برنامه‌نویسی</div><div class="marquee-item">هوش مصنوعی</div><div class="marquee-item">دیجیتال مارکتینگ</div><div class="marquee-item">طراحی UI/UX</div><div class="marquee-item">داده‌کاوی</div><div class="marquee-item">امنیت سایبری</div><div class="marquee-item">فریلنسینگ</div><div class="marquee-item">بلاکچین</div>
+    </div>
+  </div>
+
+  <section class="categories">
+    <div class="section-header">
+      <div class="section-tag">دسته‌بندی‌ها</div>
+      <h2 class="section-title">چه <span>مهارتی</span> می‌خوای یاد بگیری؟</h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card" style="--cat-color:#00e5ff"><span class="cat-icon">💻</span><div class="cat-name">برنامه‌نویسی</div><div class="cat-count">۴۸ دوره</div></div>
+      <div class="cat-card" style="--cat-color:#a855f7"><span class="cat-icon">🤖</span><div class="cat-name">هوش مصنوعی</div><div class="cat-count">۳۲ دوره</div></div>
+      <div class="cat-card" style="--cat-color:#ff6b35"><span class="cat-icon">📊</span><div class="cat-name">دیجیتال مارکتینگ</div><div class="cat-count">۲۶ دوره</div></div>
+      <div class="cat-card" style="--cat-color:#22c55e"><span class="cat-icon">🎨</span><div class="cat-name">طراحی UI/UX</div><div class="cat-count">۲۱ دوره</div></div>
+      <div class="cat-card" style="--cat-color:#f5c518"><span class="cat-icon">📈</span><div class="cat-name">داده‌کاوی</div><div class="cat-count">۱۸ دوره</div></div>
+      <div class="cat-card" style="--cat-color:#ef4444"><span class="cat-icon">🔒</span><div class="cat-name">امنیت سایبری</div><div class="cat-count">۱۵ دوره</div></div>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="section-header">
+      <div class="section-tag">دوره‌های آموزشی</div>
+      <h2 class="section-title">محبوب‌ترین <span>دوره‌ها</span></h2>
+      <p class="section-desc">از مبتدی تا حرفه‌ای — هر سطحی داری، ما یه دوره برات داریم.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter(this,'all')">همه</button>
+      <button class="filter-btn" onclick="setFilter(this,'dev')">برنامه‌نویسی</button>
+      <button class="filter-btn" onclick="setFilter(this,'ai')">هوش مصنوعی</button>
+      <button class="filter-btn" onclick="setFilter(this,'design')">طراحی</button>
+      <button class="filter-btn" onclick="setFilter(this,'marketing')">مارکتینگ</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <section class="featured">
+    <div class="featured-inner">
+      <div class="featured-visual">🚀<br><br><small style="font-size:1.2rem;color:var(--muted)">دوره جامع هوش مصنوعی</small></div>
+      <div>
+        <div class="featured-tag">⚡ پیشنهاد ویژه ماه</div>
+        <h2 class="featured-title">مسیر کامل تبدیل شدن به متخصص AI</h2>
+        <p class="featured-desc">از مبانی یادگیری ماشین تا پروژه‌های واقعی با ChatGPT، LangChain و مدل‌های زبانی بزرگ. کاملاً عملی، کاملاً فارسی.</p>
+        <div class="featured-includes">
+          <div class="fi-item">۱۲۰+ ساعت ویدئوی آموزشی با کیفیت ۴K</div>
+          <div class="fi-item">دسترسی مادام‌العمر به محتوا و آپدیت‌ها</div>
+          <div class="fi-item">۸ پروژه عملی با سورس‌کد کامل</div>
+          <div class="fi-item">گواهی‌نامه معتبر بین‌المللی</div>
+          <div class="fi-item">پشتیبانی مستقیم از استاد</div>
+        </div>
+        <div class="featured-price-wrap">
+          <div class="featured-price">
+            <span class="old">۴,۵۰۰,۰۰۰ تومان</span>
+            ۲,۱۹۰,۰۰۰ تومان
+          </div>
+          <button class="btn-primary" onclick="addToCart();goTo('checkout')">خرید این دوره</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="section-header">
+      <div class="section-tag">نظر دانشجویان</div>
+      <h2 class="section-title">آن‌ها <span>موفق شدن</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">بعد از گذروندن دوره Python، تونستم اولین پروژه فریلنسیم رو بگیرم. محتوا خیلی عملی و به‌روز بود.</p><div class="testi-author"><div class="testi-avatar" style="background:#1a2d4a">👨‍💻</div><div><div class="testi-name">علی رضایی</div><div class="testi-role">برنامه‌نویس فریلنسر</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">دوره دیجیتال مارکتینگ رو گرفتم و فروش کسب‌وکارم ۳ برابر شد. سرمایه‌گذاری بهتری توی زندگیم نداشتم.</p><div class="testi-author"><div class="testi-avatar" style="background:#2d1a4a">👩‍💼</div><div><div class="testi-name">سارا محمدی</div><div class="testi-role">صاحب کسب‌وکار آنلاین</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-text">دوره UI/UX خیلی جامع بود. اساتید باتجربه و پروژه‌های عملی خوبی داشت. الان توی یه استارتاپ خوب کار می‌کنم.</p><div class="testi-author"><div class="testi-avatar" style="background:#1a4a2d">👨‍🎨</div><div><div class="testi-name">مهدی کریمی</div><div class="testi-role">UI/UX Designer</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <h2>آماده‌ای شروع کنی؟ 🎯</h2>
+    <p>به هزاران نفر بپیوند که مسیر آموزش خودشون رو با آکادمی نوین تغییر دادن.</p>
+    <button class="btn-primary" style="font-size:1.1rem;padding:1.1rem 3rem">شروع رایگان — بدون کارت بانکی</button>
+  </section>
+
+  <footer>
+    <div class="footer-logo">آکادمی نوین</div>
+    <div class="footer-links">
+      <a>درباره ما</a><a>تماس</a><a>حریم خصوصی</a><a>شرایط استفاده</a><a>وبلاگ</a>
+    </div>
+    <div class="footer-copy">© ۱۴۰۴ — آکادمی نوین</div>
+  </footer>
+</div>
+
+<!-- =================== PRODUCT PAGE =================== -->
+<div class="page" id="page-product">
+  <div class="product-page">
+    <button class="back-btn" onclick="goTo('home')">← بازگشت به دوره‌ها</button>
+    <div class="product-detail">
+      <div class="pd-main">
+        <div class="pd-visual" id="pdVisual">🐍</div>
+        <div class="pd-level" id="pdLevel">مبتدی تا پیشرفته</div>
+        <h1 class="pd-title" id="pdTitle">Python از صفر تا حرفه‌ای</h1>
+        <div class="pd-meta">
+          <span class="rating">★ 4.9</span>
+          <span>۱۲,۴۰۰ دانشجو</span>
+          <span>⏱ ۶۸ ساعت</span>
+          <span>🔄 آخرین آپدیت: خرداد ۱۴۰۴</span>
+        </div>
+        <div class="pd-tabs">
+          <button class="pd-tab active" onclick="switchTab(this,'desc')">توضیحات</button>
+          <button class="pd-tab" onclick="switchTab(this,'curriculum')">سرفصل‌ها</button>
+          <button class="pd-tab" onclick="switchTab(this,'instructor')">مدرس</button>
+        </div>
+        <div class="pd-tab-content active" id="tab-desc">
+          <p class="pd-desc">این دوره جامع‌ترین آموزش Python به زبان فارسی است. از مفاهیم پایه مثل متغیرها و حلقه‌ها شروع می‌کنیم و به موضوعات پیشرفته مثل OOP، asyncio، API و پروژه‌های واقعی می‌رسیم.<br><br>بعد از پایان این دوره شما قادر خواهید بود اسکریپت‌های اتوماسیون، وب‌اسکراپر، API‌های RESTful و حتی پروژه‌های یادگیری ماشین بسازید.</p>
+        </div>
+        <div class="pd-tab-content" id="tab-curriculum">
+          <div class="pd-curriculum">
+            <div class="curriculum-item"><span class="ci-title">معرفی Python و نصب محیط</span><span class="ci-dur">۴۵ دقیقه</span></div>
+            <div class="curriculum-item"><span class="ci-title">متغیرها، انواع داده و عملگرها</span><span class="ci-dur">۱:۲۰</span></div>
+            <div class="curriculum-item"><span class="ci-title">ساختارهای کنترلی (if/for/while)</span><span class="ci-dur">۲:۱۵</span></div>
+            <div class="curriculum-item"><span class="ci-title">توابع و ماژول‌ها</span><span class="ci-dur">۳:۰۰</span></div>
+            <div class="curriculum-item"><span class="ci-title">برنامه‌نویسی شیءگرا (OOP)</span><span class="ci-dur">۴:۳۰</span></div>
+            <div class="curriculum-item"><span class="ci-title">کار با فایل‌ها و دیتابیس</span><span class="ci-dur">۲:۴۵</span></div>
+            <div class="curriculum-item"><span class="ci-title">وب‌اسکراپینگ با BeautifulSoup</span><span class="ci-dur">۳:۰۰</span></div>
+            <div class="curriculum-item"><span class="ci-title">پروژه نهایی: ساخت Bot تلگرام</span><span class="ci-dur">۵:۰۰</span></div>
+          </div>
+        </div>
+        <div class="pd-tab-content" id="tab-instructor">
+          <div class="pd-instructor">
+            <div class="inst-avatar">👨‍💻</div>
+            <div>
+              <div class="inst-name">دکتر امیر حسینی</div>
+              <div class="inst-title">مهندس نرم‌افزار ارشد — ۱۲ سال تجربه</div>
+              <div class="inst-stats"><span>★ ۴.۹ امتیاز</span><span>۴۸,۰۰۰ دانشجو</span><span>۱۲ دوره</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="purchase-box">
+          <div class="pb-price" id="pbPrice">۱,۲۵۰,۰۰۰ تومان</div>
+          <div class="pb-old" id="pbOld">۲,۴۰۰,۰۰۰ تومان</div>
+          <div class="pb-discount">۴۸٪ تخفیف — فقط امروز!</div>
+          <button class="pb-cta pb-buy" onclick="addToCart();goTo('checkout')">خرید همین الان</button>
+          <button class="pb-cta pb-cart" onclick="addToCart()">+ اضافه به سبد خرید</button>
+          <div class="pb-includes">
+            <div class="pb-inc-item">۶۸ ساعت ویدئوی آموزشی</div>
+            <div class="pb-inc-item">دسترسی مادام‌العمر</div>
+            <div class="pb-inc-item">گواهی‌نامه معتبر</div>
+            <div class="pb-inc-item">پشتیبانی ۷/۲۴</div>
+            <div class="pb-inc-item">فایل‌های تمرینی و سورس‌کد</div>
+          </div>
+          <div class="pb-guarantee">🛡️ ۳۰ روز ضمانت بازگشت وجه</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== CHECKOUT PAGE =================== -->
+<div class="page" id="page-checkout">
+  <div class="checkout-page">
+    <button class="back-btn" onclick="goTo('home')">← ادامه خرید</button>
+    <h1 class="checkout-title">تکمیل خرید</h1>
+    <div class="checkout-steps">
+      <div class="cs-step done">۱. سبد خرید</div>
+      <div class="cs-step active">۲. اطلاعات</div>
+      <div class="cs-step">۳. پرداخت</div>
+    </div>
+    <div class="checkout-grid">
+      <div>
+        <!-- INFO SECTION -->
+        <div class="form-section">
+          <div class="form-section-title"><span>۱</span> اطلاعات شخصی</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">نام</label><input class="form-input" placeholder="علی" /></div>
+            <div class="form-group"><label class="form-label">نام خانوادگی</label><input class="form-input" placeholder="رضایی" /></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group"><label class="form-label">ایمیل</label><input class="form-input" placeholder="ali@example.com" /></div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group"><label class="form-label">شماره موبایل</label><input class="form-input" placeholder="۰۹۱۲۱۲۳۴۵۶۷" /></div>
+          </div>
+        </div>
+        <!-- PAYMENT SECTION -->
+        <div class="form-section">
+          <div class="form-section-title"><span>۲</span> روش پرداخت</div>
+          <div class="payment-methods">
+            <div class="pm-option selected" onclick="selectPayment(this,'zarinpal')">
+              <div class="pm-icon">💳</div><div class="pm-name">زرین‌پال</div>
+            </div>
+            <div class="pm-option" onclick="selectPayment(this,'idpay')">
+              <div class="pm-icon">🏦</div><div class="pm-name">IDPay</div>
+            </div>
+            <div class="pm-option" onclick="selectPayment(this,'card')">
+              <div class="pm-icon">💰</div><div class="pm-name">کارت به کارت</div>
+            </div>
+          </div>
+          <div class="card-fields" id="cardFields">
+            <div class="form-row full" style="margin-top:1rem">
+              <div class="form-group"><label class="form-label">شماره کارت</label><input class="form-input" placeholder="XXXX – XXXX – XXXX – XXXX" /></div>
+            </div>
+            <div class="card-row">
+              <div class="form-group"><label class="form-label">نام صاحب کارت</label><input class="form-input" placeholder="Ali Rezaei" /></div>
+              <div class="form-group"><label class="form-label">تاریخ انقضا</label><input class="form-input" placeholder="MM/YY" /></div>
+              <div class="form-group"><label class="form-label">CVV2</label><input class="form-input" placeholder="***" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ORDER SUMMARY -->
+      <div>
+        <div class="order-summary">
+          <div class="os-title">خلاصه سفارش</div>
+          <div class="os-item">
+            <div>🐍</div>
+            <div class="os-item-name">Python از صفر تا حرفه‌ای</div>
+            <div class="os-item-price">۱,۲۵۰,۰۰۰</div>
+          </div>
+          <div class="os-item">
+            <div>🤖</div>
+            <div class="os-item-name">ChatGPT & Prompt Engineering</div>
+            <div class="os-item-price">۸۹۰,۰۰۰</div>
+          </div>
+          <hr class="os-divider"/>
+          <div class="os-discount"><span>تخفیف اعمال‌شده</span><span>−۵۴۰,۰۰۰</span></div>
+          <div class="os-total"><span>جمع کل</span><span class="os-total-price">۱,۶۰۰,۰۰۰ تومان</span></div>
+          <div class="coupon-row">
+            <input class="coupon-input" placeholder="کد تخفیف دارید؟" id="couponInput"/>
+            <button class="coupon-btn" onclick="applyCoupon()">اعمال</button>
+          </div>
+          <button class="pay-btn" onclick="goTo('success')">پرداخت ۱,۶۰۰,۰۰۰ تومان ←</button>
+          <div class="secure-badge">🔒 پرداخت امن و رمزگذاری‌شده</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =================== SUCCESS PAGE =================== -->
+<div class="page" id="page-success">
+  <div class="success-page">
+    <div class="success-icon">🎉</div>
+    <h1 class="success-title">خرید موفق بود!</h1>
+    <p class="success-desc">دوره‌های شما فعال شد. از پنل کاربری می‌تونید شروع به یادگیری کنید.</p>
+    <div class="success-card">
+      <div class="sc-row"><span class="sc-label">شماره سفارش</span><span class="sc-val">#AK-۱۴۰۴-۸۸۲۴</span></div>
+      <div class="sc-row"><span class="sc-label">تاریخ خرید</span><span class="sc-val">۱۰ خرداد ۱۴۰۴</span></div>
+      <div class="sc-row"><span class="sc-label">مبلغ پرداختی</span><span class="sc-val" style="color:var(--accent)">۱,۶۰۰,۰۰۰ تومان</span></div>
+      <div class="sc-row"><span class="sc-label">دوره‌های خریداری‌شده</span><span class="sc-val">۲ دوره</span></div>
+    </div>
+    <button class="btn-primary" onclick="goTo('dashboard')">ورود به پنل کاربری ←</button>
+  </div>
+</div>
+
+<!-- =================== DASHBOARD PAGE =================== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-page">
+    <div class="dash-header">
+      <div class="dash-welcome">سلام، <span>علی جان</span> 👋</div>
+      <button class="btn-ghost" onclick="goTo('home')">+ دوره جدید</button>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-sidebar">
+        <div class="dash-profile">
+          <div class="profile-avatar">👨‍💻</div>
+          <div class="profile-name">علی رضایی</div>
+          <div class="profile-email">ali@example.com</div>
+          <div class="profile-badge">⭐ دانشجوی طلایی</div>
+        </div>
+        <div class="dash-menu">
+          <div class="dash-menu-item active" onclick="switchDash(this,'courses')"><span class="mi-icon">📚</span> دوره‌های من</div>
+          <div class="dash-menu-item" onclick="switchDash(this,'certs')"><span class="mi-icon">🏆</span> گواهی‌نامه‌ها</div>
+          <div class="dash-menu-item" onclick="switchDash(this,'activity')"><span class="mi-icon">📊</span> فعالیت‌ها</div>
+          <div class="dash-menu-item" onclick="switchDash(this,'settings')"><span class="mi-icon">⚙️</span> تنظیمات</div>
+          <div class="dash-menu-item" onclick="goTo('home')"><span class="mi-icon">🏠</span> بازگشت به سایت</div>
+        </div>
+      </div>
+      <div class="dash-content">
+        <div class="dash-stats">
+          <div class="ds-card"><div class="ds-num">۵</div><div class="ds-label">دوره ثبت‌نام‌شده</div></div>
+          <div class="ds-card"><div class="ds-num">۶۸%</div><div class="ds-label">میانگین پیشرفت</div></div>
+          <div class="ds-card"><div class="ds-num">۲</div><div class="ds-label">گواهی‌نامه</div></div>
+        </div>
+
+        <!-- COURSES TAB -->
+        <div class="dash-tab-content" id="dash-courses">
+          <div class="dash-section-title">دوره‌های در حال یادگیری <span class="see-all">مشاهده همه</span></div>
+          <div class="enrolled-grid">
+            <div class="enrolled-card">
+              <div class="ec-thumb" style="background:#0a1628">🐍</div>
+              <div class="ec-info">
+                <div class="ec-name">Python از صفر تا حرفه‌ای</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+                <div class="progress-text"><span>۷۲% تکمیل</span><span>۴۹/۶۸ ساعت</span></div>
+                <button class="continue-btn" onclick="goTo('product')">ادامه یادگیری ←</button>
+              </div>
+            </div>
+            <div class="enrolled-card">
+              <div class="ec-thumb" style="background:#1a0a2e">🤖</div>
+              <div class="ec-info">
+                <div class="ec-name">ChatGPT & Prompt Engineering</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+                <div class="progress-text"><span>۴۵% تکمیل</span><span>۱۱/۲۴ ساعت</span></div>
+                <button class="continue-btn">ادامه یادگیری ←</button>
+              </div>
+            </div>
+            <div class="enrolled-card">
+              <div class="ec-thumb" style="background:#0a2820">🎨</div>
+              <div class="ec-info">
+                <div class="ec-name">UI/UX Design با Figma</div>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+                <div class="progress-text"><span>✅ تکمیل‌شده</span><span>۴۵/۴۵ ساعت</span></div>
+                <button class="continue-btn" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3);color:var(--success)">مشاهده گواهی‌نامه 🏆</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CERTS TAB -->
+        <div class="dash-tab-content" id="dash-certs" style="display:none">
+          <div class="dash-section-title">گواهی‌نامه‌های من</div>
+          <div class="cert-grid">
+            <div class="cert-card">
+              <div class="cert-icon">🏆</div>
+              <div class="cert-name">UI/UX Design با Figma</div>
+              <div class="cert-date">صادر شده: ۵ خرداد ۱۴۰۴</div>
+              <button class="cert-dl">⬇ دانلود PDF</button>
+            </div>
+            <div class="cert-card">
+              <div class="cert-icon">🎖️</div>
+              <div class="cert-name">دیجیتال مارکتینگ ۳۶۰</div>
+              <div class="cert-date">صادر شده: ۱۲ اردیبهشت ۱۴۰۴</div>
+              <button class="cert-dl">⬇ دانلود PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVITY TAB -->
+        <div class="dash-tab-content" id="dash-activity" style="display:none">
+          <div class="dash-section-title">فعالیت‌های اخیر</div>
+          <div class="activity-list">
+            <div class="activity-item"><div class="ai-icon">▶️</div><div class="ai-text">فصل <strong>۱۲: Web Scraping</strong> از دوره Python را تماشا کردید</div><div class="ai-time">۲ ساعت پیش</div></div>
+            <div class="activity-item"><div class="ai-icon">✅</div><div class="ai-text">آزمون فصل <strong>۱۱: OOP</strong> را با نمره ۹۵٪ پاس کردید</div><div class="ai-time">دیروز</div></div>
+            <div class="activity-item"><div class="ai-icon">🏆</div><div class="ai-text">گواهی‌نامه <strong>UI/UX با Figma</strong> دریافت کردید</div><div class="ai-time">۵ روز پیش</div></div>
+            <div class="activity-item"><div class="ai-icon">💬</div><div class="ai-text">سوال در <strong>انجمن دوره ChatGPT</strong> پرسیدید</div><div class="ai-time">۱ هفته پیش</div></div>
+            <div class="activity-item"><div class="ai-icon">🛒</div><div class="ai-text">دوره <strong>Python</strong> و <strong>ChatGPT</strong> را خریداری کردید</div><div class="ai-time">۱۰ روز پیش</div></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS TAB -->
+        <div class="dash-tab-content" id="dash-settings" style="display:none">
+          <div class="settings-form">
+            <div class="settings-title">اطلاعات شخصی</div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label">نام</label><input class="form-input" value="علی"/></div>
+              <div class="form-group"><label class="form-label">نام خانوادگی</label><input class="form-input" value="رضایی"/></div>
+            </div>
+            <div class="form-row full">
+              <div class="form-group"><label class="form-label">ایمیل</label><input class="form-input" value="ali@example.com"/></div>
+            </div>
+            <div class="form-row full" style="margin-top:1rem">
+              <button class="btn-primary" style="width:auto">ذخیره تغییرات</button>
+            </div>
+          </div>
+          <div class="settings-form" style="margin-top:1.5rem">
+            <div class="settings-title">اعلان‌ها</div>
+            <div class="notif-row"><span>ایمیل برای دوره‌های جدید</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-row"><span>یادآور مطالعه روزانه</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-row"><span>اطلاعیه‌های تخفیف</span><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-row"><span>پیام‌های انجمن</span><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // CURSOR
+  const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx-6+'px';cursor.style.top=my-6+'px'});
+  function animRing(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx-18+'px';ring.style.top=ry-18+'px';requestAnimationFrame(animRing)}
+  animRing();
+
+  // SCROLL PROGRESS
+  window.addEventListener('scroll',()=>{
+    const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+    document.getElementById('scrollBar').style.height=pct+'%';
+  });
+
+  // PAGE NAVIGATION
+  function goTo(page){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById('page-'+page).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // PRODUCTS DATA
+  const products=[
+    {name:'Python از صفر تا حرفه‌ای',level:'مبتدی تا پیشرفته',icon:'🐍',cat:'dev',price:'۱,۲۵۰,۰۰۰',old:'۲,۴۰۰,۰۰۰',badge:'sale',rating:'۴.۹',students:'۱۲,۴۰۰',hours:'۶۸'},
+    {name:'ChatGPT & Prompt Engineering',level:'همه سطوح',icon:'🤖',cat:'ai',price:'۸۹۰,۰۰۰',badge:'new',rating:'۵.۰',students:'۸,۲۰۰',hours:'۲۴'},
+    {name:'UI/UX Design با Figma',level:'مبتدی',icon:'🎨',cat:'design',price:'۱,۱۰۰,۰۰۰',old:'۱,۸۰۰,۰۰۰',badge:'sale',rating:'۴.۸',students:'۶,۱۰۰',hours:'۴۵'},
+    {name:'دیجیتال مارکتینگ ۳۶۰',level:'متوسط',icon:'📊',cat:'marketing',price:'۹۵۰,۰۰۰',rating:'۴.۷',students:'۹,۸۰۰',hours:'۵۲'},
+    {name:'React & Next.js پیشرفته',level:'پیشرفته',icon:'⚛️',cat:'dev',price:'۱,۴۵۰,۰۰۰',badge:'hot',rating:'۴.۹',students:'۷,۳۰۰',hours:'۸۰'},
+    {name:'Machine Learning عملی',level:'متوسط تا پیشرفته',icon:'🧠',cat:'ai',price:'۱,۶۹۰,۰۰۰',old:'۲,۸۰۰,۰۰۰',badge:'sale',rating:'۴.۸',students:'۵,۴۰۰',hours:'۹۵'},
+  ];
+  const bgs=['#0a1628','#1a0a2e','#0a2820','#2a1a0a','#1a2a0a','#0a1a2a'];
+
+  function renderProducts(filter){
+    const grid=document.getElementById('productsGrid');
+    const filtered=filter==='all'?products:products.filter(p=>p.cat===filter);
+    grid.innerHTML=filtered.map((p,i)=>`
+      <div class="product-card" onclick="openProduct(${products.indexOf(p)})">
+        <div class="product-thumb" style="background:${bgs[i%bgs.length]}">
+          ${p.icon}
+          ${p.badge?`<div class="product-badge ${p.badge==='new'?'new':p.badge==='sale'?'sale':''}">${p.badge==='new'?'✨ جدید':p.badge==='sale'?'🔥 تخفیف':'🌟 داغ'}</div>`:''}
+        </div>
+        <div class="product-info">
+          <div class="product-level">${p.level}</div>
+          <div class="product-name">${p.name}</div>
+          <div class="product-meta">
+            <span class="product-rating">★ ${p.rating}</span>
+            <span>${p.students} دانشجو</span>
+            <span>${p.hours} ساعت</span>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">
+              ${p.old?`<span class="old">${p.old}</span>`:''}
+              ${p.price} تومان
+            </div>
+            <button class="add-btn" onclick="event.stopPropagation();addToCart()">+ سبد</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openProduct(idx){
+    const p=products[idx];
+    document.getElementById('pdTitle').textContent=p.name;
+    document.getElementById('pdLevel').textContent=p.level;
+    document.getElementById('pdVisual').innerHTML=p.icon+'<br><br><small style="font-size:1rem;color:var(--muted)">'+p.name+'</small>';
+    document.getElementById('pbPrice').textContent=p.price+' تومان';
+    document.getElementById('pbOld').textContent=p.old?p.old+' تومان':'';
+    goTo('product');
+  }
+
+  function setFilter(btn,cat){
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  // CART
+  let cartCount=2;
+  function addToCart(){
+    cartCount++;
+    document.getElementById('cartCount').textContent=cartCount;
+    const notif=document.getElementById('cartNotif');
+    notif.classList.add('show');
+    setTimeout(()=>notif.classList.remove('show'),2800);
+  }
+
+  // PRODUCT TABS
+  function switchTab(btn,id){
+    document.querySelectorAll('.pd-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.pd-tab-content').forEach(t=>t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-'+id).classList.add('active');
+  }
+
+  // PAYMENT METHOD
+  function selectPayment(el,type){
+    document.querySelectorAll('.pm-option').forEach(o=>o.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('cardFields').classList.toggle('show',type==='card');
+  }
+
+  // COUPON
+  function applyCoupon(){
+    const val=document.getElementById('couponInput').value.trim().toUpperCase();
+    if(val==='NOVIN20'||val==='NOVIN'){
+      document.getElementById('couponInput').style.borderColor='var(--success)';
+      document.getElementById('couponInput').value='✅ کد تخفیف اعمال شد!';
+    } else {
+      document.getElementById('couponInput').style.borderColor='#ef4444';
+    }
+  }
+
+  // DASHBOARD TABS
+  function switchDash(btn,id){
+    document.querySelectorAll('.dash-menu-item').forEach(i=>i.classList.remove('active'));
+    document.querySelectorAll('.dash-tab-content').forEach(c=>c.style.display='none');
+    btn.classList.add('active');
+    document.getElementById('dash-'+id).style.display='block';
+  }
+
+  renderProducts('all');
+</script>
+</body>
+</html>
